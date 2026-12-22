@@ -18,7 +18,7 @@ jobs:
     timeout-minutes: 12
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      url: ${{ steps.deploy.outputs.page_url || steps.deploy2.outputs.page_url || steps.deploy3.outputs.page_url }}
     steps:
       - uses: actions/checkout@v6
       - name: Unpack
@@ -35,8 +35,28 @@ jobs:
       - uses: actions/upload-pages-artifact@v4
         with:
           path: app/site
+      # GitHub sometimes can't find the upload straight away, so wait and retry
+      - run: sleep 5
       - id: deploy
         uses: actions/deploy-pages@v4
+        continue-on-error: true
+        with:
+          timeout: 150000
+      - if: steps.deploy.outcome == 'failure'
+        run: sleep 20
+      - id: deploy2
+        if: steps.deploy.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+        with:
+          timeout: 150000
+      - if: steps.deploy2.outcome == 'failure'
+        run: sleep 60
+      - id: deploy3
+        if: steps.deploy2.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+        with:
+          timeout: 150000
       - name: Stop GitHub pausing the schedule
         if: github.event.schedule == '20 3 1 * *'
         run: |
