@@ -1,6 +1,6 @@
 {
   "stations": [
-    {"name": "Mount Lofty", "fbi": 20, "warnings_km": 25},
+    {"name": "Mount Lofty", "fbi": 50, "warnings_km": 25},
     {"name": "Kuitpo", "fbi": 50, "warnings_km": 25}
   ],
   "districts": ["Mount Lofty Ranges"]
