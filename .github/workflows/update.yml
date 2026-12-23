@@ -4,6 +4,12 @@ on:
     - cron: '4,19,34,49 * * * *'
     - cron: '20 3 1 * *'
   workflow_dispatch:
+    inputs:
+      place:
+        description: Encrypted phone location (sent by the app, leave empty)
+        required: false
+        default: ''
+        type: string
   push:
     branches: [main]
 permissions:
@@ -33,6 +39,7 @@ jobs:
           SITE_URL: ${{ steps.pages.outputs.base_url }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           LOCATION_KEY: ${{ secrets.LOCATION_KEY }}
+          PLACE: ${{ inputs.place }}
       - uses: actions/upload-pages-artifact@v4
         with:
           path: app/site
