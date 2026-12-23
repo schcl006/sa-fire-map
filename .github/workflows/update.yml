@@ -32,6 +32,7 @@ jobs:
         env:
           SITE_URL: ${{ steps.pages.outputs.base_url }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          LOCATION_KEY: ${{ secrets.LOCATION_KEY }}
       - uses: actions/upload-pages-artifact@v4
         with:
           path: app/site
